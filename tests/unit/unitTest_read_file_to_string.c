@@ -11,14 +11,14 @@
 #include <unistd.h>
 
 void test_read_file_to_string_basic_file_exists(void) {
-    char8_t *const pTest_one = read_file_to_string(u8"tests/test_infrastructure/index.html");
+    char8_t *const pTest_one = read_file_to_string(u8"tests/test_infrastructure/serve/index.html");
     defer { free(pTest_one); }
     [[clang::suppress]]
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pTest_one, 15) == 14);
     assert(strncmp((const char *const)pTest_one, "Hello, World!\n", 15) == 0);
 
-    char8_t *const pTest_two = read_file_to_string(u8"tests/test_infrastructure/index2.html");
+    char8_t *const pTest_two = read_file_to_string(u8"tests/test_infrastructure/serve/index2.html");
     defer { free(pTest_two); }
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pTest_two, 108) == 107);
@@ -27,7 +27,7 @@ void test_read_file_to_string_basic_file_exists(void) {
     assert((strstr)((const char *const)pTest_two, "<html>") != nullptr);
     assert((strstr)((const char *const)pTest_two, "This string does not exist") == nullptr);
 
-    char8_t *const pTest_three = read_file_to_string(u8"tests/test_infrastructure/Unit_testing.json");
+    char8_t *const pTest_three = read_file_to_string(u8"tests/test_infrastructure/serve/Unit_testing");
     defer { free(pTest_three); }
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pTest_three, 210889) == 210888);
@@ -56,14 +56,14 @@ void test_read_file_to_string_basic_file_exists(void) {
 }
 
 void test_read_file_to_string_nonASCII_UTF8(void) {
-    char8_t *const pTest_one = read_file_to_string(u8"tests/test_infrastructure/emoji.txt");
+    char8_t *const pTest_one = read_file_to_string(u8"tests/test_infrastructure/serve/emoji.txt");
     defer { free(pTest_one); }
     [[clang::suppress]]
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pTest_one, 26) == 25);
     assert(strncmp((const char *const)pTest_one, "🫠🫨🫪🤌🇲🇶\n", 26) == 0);
 
-    char8_t *const pTest_two = read_file_to_string(u8"tests/test_infrastructure/greek.txt");
+    char8_t *const pTest_two = read_file_to_string(u8"tests/test_infrastructure/serve/greek.txt");
     defer { free(pTest_two); }
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pTest_two, 306) == 305);
@@ -74,28 +74,28 @@ void test_read_file_to_string_nonASCII_UTF8(void) {
 }
 
 void test_read_file_to_string_nullTerminator(void) {
-    char8_t *const pTest_one = read_file_to_string(u8"tests/test_infrastructure/index.html");
+    char8_t *const pTest_one = read_file_to_string(u8"tests/test_infrastructure/serve/index.html");
     defer { free(pTest_one); }
     [[clang::suppress]] // analyzer doesnt understand defer yet
     // cppcheck-suppress deallocuse
     assert(pTest_one[14] == '\0');
 
-    char8_t *const pTest_two = read_file_to_string(u8"tests/test_infrastructure/index2.html");
+    char8_t *const pTest_two = read_file_to_string(u8"tests/test_infrastructure/serve/index2.html");
     defer { free(pTest_two); }
     // cppcheck-suppress deallocuse
     assert(pTest_two[107] == '\0');
 
-    char8_t *const pTest_three = read_file_to_string(u8"tests/test_infrastructure/emoji.txt");
+    char8_t *const pTest_three = read_file_to_string(u8"tests/test_infrastructure/serve/emoji.txt");
     defer { free(pTest_three); }
     // cppcheck-suppress deallocuse
     assert(pTest_three[25] == '\0');
 
-    char8_t *const pTest_four = read_file_to_string(u8"tests/test_infrastructure/greek.txt");
+    char8_t *const pTest_four = read_file_to_string(u8"tests/test_infrastructure/serve/greek.txt");
     defer { free(pTest_four); }
     // cppcheck-suppress deallocuse
     assert(pTest_four[305] == '\0');
 
-    char8_t *const pTest_five = read_file_to_string(u8"tests/test_infrastructure/Unit_testing.json");
+    char8_t *const pTest_five = read_file_to_string(u8"tests/test_infrastructure/serve/Unit_testing");
     defer { free(pTest_five); }
     // cppcheck-suppress deallocuse
     assert(pTest_five[210888] == '\0');
@@ -106,7 +106,7 @@ void test_read_file_to_string_nonexistent_file(void) {
     assert(pid >= 0);
 
     if (pid == 0) {
-        char8_t *const pTest_one = read_file_to_string(u8"tests/test_infrastructure/thisfiledoesnotexist.html");
+        char8_t *const pTest_one = read_file_to_string(u8"tests/test_infrastructure/serve/thisfiledoesnotexist.html");
         free(pTest_one); // SHUT UP COMPILER!
         assert(false);
     }

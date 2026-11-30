@@ -15,15 +15,15 @@
 #include <unistd.h>
 
 static char8_t *setup_next_article_file_path(const char8_t *const restrict pArticle, int_least64_t index) {
-    constexpr uint_least32_t file_path_max_size = 26 + LONGEST_WIKI_ARTICLE_NAME + 1 + 5;
-    char8_t *const pFile_path = u8"tests/test_infrastructure/";
+    constexpr uint_least32_t file_path_max_size = 32 + LONGEST_WIKI_ARTICLE_NAME + 1 + 5;
+    char8_t *const pFile_path = u8"tests/test_infrastructure/serve/";
 
     char8_t *const pNext = getNextWikiArticleSlugFromWikiParagraph(pArticle, index);
     defer { free(pNext); }
     char8_t *pNext_path = calloc(sizeof(char8_t) * file_path_max_size, sizeof(char8_t));
     strlcpy((char *const)pNext_path, (char *const)pFile_path, file_path_max_size);
     strlcat((char *const)pNext_path, (char *const)pNext, file_path_max_size);
-    strlcat((char *const)pNext_path, ".json", file_path_max_size);
+    // strlcat((char *const)pNext_path, ".json", file_path_max_size);
 
     return pNext_path;
 }
@@ -33,7 +33,7 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     OrderedStrictHashTable *const pTable = createOSHT(bucket_size);
     defer { destroyOSHT(pTable); }
 
-    char8_t *const pArticle_one = read_file_to_string(u8"tests/test_infrastructure/Unit_testing.json");
+    char8_t *const pArticle_one = read_file_to_string(u8"tests/test_infrastructure/serve/Unit_testing");
     defer { free(pArticle_one); }
     int_least64_t fake_global_index = 0;
     [[clang::suppress]] // analyzer doesnt understand defer yet
@@ -173,7 +173,7 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleTwo(void) {
     OrderedStrictHashTable *const pTable = createOSHT(bucket_size);
     defer { destroyOSHT(pTable); }
 
-    char8_t *const pArticle_one = read_file_to_string(u8"tests/test_infrastructure/Knowledge.json");
+    char8_t *const pArticle_one = read_file_to_string(u8"tests/test_infrastructure/serve/Knowledge");
     defer { free(pArticle_one); }
     int_least64_t fake_global_index = 0;
     [[clang::suppress]] // analyzer doesnt understand defer yet

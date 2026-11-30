@@ -115,7 +115,7 @@ else
     cat clang_report.txt
 fi
 
-clang ${TEST_COMPILER_FLAGS} -Weverything -Werror -Wno-c++98-compat -Wno-c99-compat -Wno-c++-keyword -Wno-declaration-after-statement -Wno-implicit-void-ptr-cast -Wno-padded -Wno-pre-c23-compat -Wno-unused-function -Wno-unsafe-buffer-usage -Wno-used-but-marked-unused -Wno-vla ${TEST_SOURCE_FILES} -I ${TEST_INCLUDE_FILES} >clang_report.txt 2>&1
+clang ${TEST_COMPILER_FLAGS} -Weverything -Werror -Wno-c++98-compat -Wno-c99-compat -Wno-c++-keyword -Wno-declaration-after-statement -Wno-disabled-macro-expansion -Wno-implicit-void-ptr-cast -Wno-padded -Wno-pre-c11-compat -Wno-pre-c23-compat -Wno-unused-function -Wno-unsafe-buffer-usage -Wno-used-but-marked-unused -Wno-vla ${TEST_SOURCE_FILES} -I ${TEST_INCLUDE_FILES} >clang_report.txt 2>&1
 rc="${?}"
 if (("${rc}" == 0)); then
     echo -e "${BGreen}clang test build succeeded with no issues."

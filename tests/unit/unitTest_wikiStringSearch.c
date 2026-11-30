@@ -39,7 +39,7 @@ void test_stringHasNAdditionalLength_nonASCIIUTF8Tests(void) {
 
 void test_getWikiTitle_pagesWithTitles(void) {
     int_least64_t fake_global_index = 0;
-    char8_t *const pUnit_testing = read_file_to_string(u8"tests/test_infrastructure/Unit_testing.json");
+    char8_t *const pUnit_testing = read_file_to_string(u8"tests/test_infrastructure/serve/Unit_testing");
     defer { free(pUnit_testing); }
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle = getWikiTitle(pUnit_testing, &fake_global_index);
@@ -47,7 +47,7 @@ void test_getWikiTitle_pagesWithTitles(void) {
     assert(strncmp((const char *const)pTitle, "Unit testing", 13) == 0);
     fake_global_index = 0;
 
-    char8_t *const pKnowledge = read_file_to_string(u8"tests/test_infrastructure/Knowledge.json");
+    char8_t *const pKnowledge = read_file_to_string(u8"tests/test_infrastructure/serve/Knowledge");
     defer { free(pKnowledge); }
     char8_t *const pTitle2 = getWikiTitle(pKnowledge, &fake_global_index);
     defer { free(pTitle2); }
@@ -56,26 +56,26 @@ void test_getWikiTitle_pagesWithTitles(void) {
 
 void test_getWikiTitle_pagesWithoutTitles(void) {
     int_least64_t fake_global_index = 0;
-    char8_t *const pEmoji = read_file_to_string(u8"tests/test_infrastructure/emoji.txt");
+    char8_t *const pEmoji = read_file_to_string(u8"tests/test_infrastructure/serve/emoji.txt");
     defer { free(pEmoji); }
     [[clang::suppress]] // analyzer doesnt understand defer yet
     // cppcheck-suppress deallocuse
     assert(getWikiTitle(pEmoji, &fake_global_index) == nullptr);
     fake_global_index = 0;
 
-    char8_t *const pGreek = read_file_to_string(u8"tests/test_infrastructure/greek.txt");
+    char8_t *const pGreek = read_file_to_string(u8"tests/test_infrastructure/serve/greek.txt");
     defer { free(pGreek); }
     // cppcheck-suppress deallocuse
     assert(getWikiTitle(pGreek, &fake_global_index) == nullptr);
     fake_global_index = 0;
 
-    char8_t *const pIndex = read_file_to_string(u8"tests/test_infrastructure/index.html");
+    char8_t *const pIndex = read_file_to_string(u8"tests/test_infrastructure/serve/index.html");
     defer { free(pIndex); }
     // cppcheck-suppress deallocuse
     assert(getWikiTitle(pIndex, &fake_global_index) == nullptr);
     fake_global_index = 0;
 
-    char8_t *const pIndex2 = read_file_to_string(u8"tests/test_infrastructure/index2.html");
+    char8_t *const pIndex2 = read_file_to_string(u8"tests/test_infrastructure/serve/index2.html");
     defer { free(pIndex2); }
     // cppcheck-suppress deallocuse
     assert(getWikiTitle(pIndex2, &fake_global_index) == nullptr);
@@ -88,7 +88,7 @@ void test_getIndexOfFirstWikiParagraph_firstParaExists(void) {
     constexpr int_least64_t ten_thousand = 10000;
 
     int_least64_t fake_global_index = 0;
-    char8_t *const pUnit_testing = read_file_to_string(u8"tests/test_infrastructure/Unit_testing.json");
+    char8_t *const pUnit_testing = read_file_to_string(u8"tests/test_infrastructure/serve/Unit_testing");
     defer { free(pUnit_testing); }
     [[clang::suppress]] // analyzer doesnt understand defer yet
     // cppcheck-suppress deallocuse
@@ -105,7 +105,7 @@ void test_getIndexOfFirstWikiParagraph_firstParaExists(void) {
 
     fake_global_index = 0;
 
-    char8_t *const pKnowledge = read_file_to_string(u8"tests/test_infrastructure/Knowledge.json");
+    char8_t *const pKnowledge = read_file_to_string(u8"tests/test_infrastructure/serve/Knowledge");
     defer { free(pKnowledge); }
     // cppcheck-suppress deallocuse
     assert(getIndexOfFirstWikiParagraph(pKnowledge, fake_global_index) == 17739);
@@ -122,26 +122,26 @@ void test_getIndexOfFirstWikiParagraph_firstParaExists(void) {
 
 void test_getIndexOfFirstWikiParagraph_firstParaDoesntExist(void) {
     int_least64_t fake_global_index = 0;
-    char8_t *const pEmoji = read_file_to_string(u8"tests/test_infrastructure/emoji.txt");
+    char8_t *const pEmoji = read_file_to_string(u8"tests/test_infrastructure/serve/emoji.txt");
     defer { free(pEmoji); }
     [[clang::suppress]] // analyzer doesnt understand defer yet
     // cppcheck-suppress deallocuse
     assert(getIndexOfFirstWikiParagraph(pEmoji, fake_global_index) == -1);
     fake_global_index = 0;
 
-    char8_t *const pGreek = read_file_to_string(u8"tests/test_infrastructure/greek.txt");
+    char8_t *const pGreek = read_file_to_string(u8"tests/test_infrastructure/serve/greek.txt");
     defer { free(pGreek); }
     // cppcheck-suppress deallocuse
     assert(getIndexOfFirstWikiParagraph(pGreek, fake_global_index) == -1);
     fake_global_index = 0;
 
-    char8_t *const pIndex = read_file_to_string(u8"tests/test_infrastructure/index.html");
+    char8_t *const pIndex = read_file_to_string(u8"tests/test_infrastructure/serve/index.html");
     defer { free(pIndex); }
     // cppcheck-suppress deallocuse
     assert(getIndexOfFirstWikiParagraph(pIndex, fake_global_index) == -1);
     fake_global_index = 0;
 
-    char8_t *const pIndex2 = read_file_to_string(u8"tests/test_infrastructure/index2.html");
+    char8_t *const pIndex2 = read_file_to_string(u8"tests/test_infrastructure/serve/index2.html");
     defer { free(pIndex2); }
     // cppcheck-suppress deallocuse
     assert(getIndexOfFirstWikiParagraph(pIndex2, fake_global_index) == -1);
@@ -186,14 +186,14 @@ void test_maintainPunctuationCounts_sentences(void) {
 }
 
 void test_getNextWikiArticleSlugFromWikiParagraph_linkExists(void) {
-    char8_t *const pUnit_testing = read_file_to_string(u8"tests/test_infrastructure/Unit_testing.json");
+    char8_t *const pUnit_testing = read_file_to_string(u8"tests/test_infrastructure/serve/Unit_testing");
     defer { free(pUnit_testing); }
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle = getNextWikiArticleSlugFromWikiParagraph(pUnit_testing, 0);
     defer { free(pTitle); }
-    assert(strncmp((const char *const)pTitle, "Software_testing", 17) == 0);
+    assert(strncmp((const char *const)pTitle, "Software_testing", 22) == 0);
 
-    char8_t *const pKnowledge = read_file_to_string(u8"tests/test_infrastructure/Knowledge.json");
+    char8_t *const pKnowledge = read_file_to_string(u8"tests/test_infrastructure/serve/Knowledge");
     defer { free(pKnowledge); }
     char8_t *const pTitle2 = getNextWikiArticleSlugFromWikiParagraph(pKnowledge, 0);
     defer { free(pTitle2); }
@@ -201,23 +201,23 @@ void test_getNextWikiArticleSlugFromWikiParagraph_linkExists(void) {
 }
 
 void test_getNextWikiArticleSlugFromWikiParagraph_linkDoesntExist(void) {
-    char8_t *const pEmoji = read_file_to_string(u8"tests/test_infrastructure/emoji.txt");
+    char8_t *const pEmoji = read_file_to_string(u8"tests/test_infrastructure/serve/emoji.txt");
     defer { free(pEmoji); }
     [[clang::suppress]] // analyzer doesnt understand defer yet
     // cppcheck-suppress deallocuse
     assert(getNextWikiArticleSlugFromWikiParagraph(pEmoji, 0) == nullptr);
 
-    char8_t *const pGreek = read_file_to_string(u8"tests/test_infrastructure/greek.txt");
+    char8_t *const pGreek = read_file_to_string(u8"tests/test_infrastructure/serve/greek.txt");
     defer { free(pGreek); }
     // cppcheck-suppress deallocuse
     assert(getNextWikiArticleSlugFromWikiParagraph(pGreek, 0) == nullptr);
 
-    char8_t *const pIndex = read_file_to_string(u8"tests/test_infrastructure/index.html");
+    char8_t *const pIndex = read_file_to_string(u8"tests/test_infrastructure/serve/index.html");
     defer { free(pIndex); }
     // cppcheck-suppress deallocuse
     assert(getNextWikiArticleSlugFromWikiParagraph(pIndex, 0) == nullptr);
 
-    char8_t *const pIndex2 = read_file_to_string(u8"tests/test_infrastructure/index2.html");
+    char8_t *const pIndex2 = read_file_to_string(u8"tests/test_infrastructure/serve/index2.html");
     defer { free(pIndex2); }
     // cppcheck-suppress deallocuse
     assert(getNextWikiArticleSlugFromWikiParagraph(pIndex2, 0) == nullptr);

@@ -5,6 +5,7 @@
 #include "../include/returnCodes.h"
 #include "../include/wikiStringSearch.h"
 #include <bsd/string.h>
+#include <stdatomic.h>
 #include <stddefer.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -15,11 +16,12 @@
 #include <unistd.h>
 
 OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t *const restrict pArticle_name,
-                                      const char8_t *const restrict pPre_slug_url) {
-    // for real-world usage, pre_slug_url is always "https://en.wikipedia.org/w/api.php?action=parse&page=", which is 54 characters. During testing it
-    // will be shorter.
+                                      const char8_t *const restrict pPre_slug_url, const char8_t *const restrict pPost_slug_url) {
+    // TODO(ethan) I don't like this. These limits should be done better.
+    // for real-world usage, pre_slug_url is always "https://en.wikipedia.org/w/api.php?action=parse&page=", which is 54 characters. During testing
+    // it will be shorter.
     constexpr uint_least32_t max_pre_slug_length_limit = 54;
-    // format tacked onto the end should always be "&format=json"
+    // for real-world usage, this should always be "&format=json". During testing it will be nullptr
     constexpr uint_least32_t max_format_length_limit = 12;
     const uint_least32_t max_url_size = max_pre_slug_length_limit + LONGEST_WIKI_ARTICLE_NAME + max_format_length_limit + 1;
 
@@ -32,7 +34,9 @@ OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t 
     pFull_url[0] = '\0';
     strlcat((char *const)pFull_url, (const char *const)pPre_slug_url, max_url_size);
     strlcat((char *const)pFull_url, (const char *const)pArticle_name, max_url_size);
-    strlcat((char *const)pFull_url, "&format=json", max_url_size);
+    if (pPost_slug_url != nullptr) {
+        strlcat((char *const)pFull_url, (const char *const)pPost_slug_url, max_url_size);
+    }
 
     OrderedStrictHashTable *const wiki_cycle_tracker = createOSHT(bucket_size);
 
@@ -64,7 +68,9 @@ OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t 
         pFull_url[0] = '\0';
         strlcat((char *const)pFull_url, (const char *const)pPre_slug_url, max_url_size);
         strlcat((char *const)pFull_url, (const char *const)pNext_article_name, max_url_size);
-        strlcat((char *const)pFull_url, "&format=json", max_url_size);
+        if (pPost_slug_url != nullptr) {
+            strlcat((char *const)pFull_url, (const char *const)pPost_slug_url, max_url_size);
+        }
 
         // for api requests with valid User-Agent strings, 200 requests per minute (3.33 requests per second) are allowed.
         nanosleep(&sleep_interval, &remaining);

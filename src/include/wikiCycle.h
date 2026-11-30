@@ -8,7 +8,7 @@
 
 // Purpose:    Given a starting article, walk down its chain of first linked articles until a cycle is found.
 // Parameters: A uint_least32_t for the bucket size of the OSHT, a char8_t* with the wiki article name to find the cycle of, a char8_t* with the URL
-//             contents before the article name.
+//             contents before the article name, a char8_t* with the URL contents after the article name (can be nullptr for nothing).
 // Returns:    An OrderedStrictHashTable* pointing to an OSHT that contains the full cycle that was found.
 // Exits:      Exit(1) if a current article title or next article slug couldn't be found in the URL. Exit(9) if malloc of the URL pointer fails.
 // Modifies:   Nothing existing. On AMD64, allocates 322 bytes on the heap for the URL pointer + (24 + 8*bucket_size) bytes on the heap for
@@ -17,7 +17,7 @@
 // Tests:      Not implemented yet.
 // Status:     Done.
 OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t *const restrict pArticle_name,
-                                      const char8_t *const restrict pPre_slug_url);
+                                      const char8_t *const restrict pPre_slug_url, const char8_t *const restrict pPost_slug_url);
 
 // Purpose:    Given an OSHT, print a representation of the node order to the terminal.
 // Parameters: An OrderedStrictHashTable* containing the wiki cycle, a char8_t* with the name of the duplicated article.

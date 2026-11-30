@@ -15,7 +15,7 @@ void test_getIndexOfFirstWikiParagraph_pTagInTable(void) {
     assert(getIndexOfFirstWikiParagraph(pTest_string, 0) == 113);
 
     constexpr uint_least64_t fake_global_index = 58;
-    char8_t *const pTest_article = read_file_to_string(u8"tests/test_infrastructure/United_States_House_of_Representatives.json");
+    char8_t *const pTest_article = read_file_to_string(u8"tests/test_infrastructure/serve/United_States_House_of_Representatives.json");
     defer { free(pTest_article); }
     assert(getIndexOfFirstWikiParagraph(pTest_article, fake_global_index) == 119060);
 }

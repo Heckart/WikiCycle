@@ -2,10 +2,11 @@
 #include "../include/unitTest_http.h"
 #include "../../src/include/http.h"
 #include "../../src/include/returnCodes.h"
-#include "../include/localhost_http_server.h"
+#include "../include/python_http_server.h"
 #include <assert.h>
 #include <stddefer.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
@@ -105,104 +106,101 @@ void test_http_curlWriteCallback_HTMLInsert(void) {
 }
 
 void test_http_makeGETRequestAndReturnUTF8Response_nullTerminator(void) {
-    static int_least32_t server_fd = -1;
-    static pthread_t server_thread; // NOLINT(misc-include-cleaner)
-    constexpr uint_least16_t port = 8080;
+    pid_t server_pid = start_http_server(); // NOLINT(misc-include-cleaner)
 
-    startTestServer(u8"tests/test_infrastructure/index.html", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestOne = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    if ((server_pid < 0) || (wait_for_server() != 0)) {
+        perror("Python HTTP server failed to start\n");
+        stop_http_server(server_pid);
+        assert(1 == 2 && "python server failed to initialize");
+    }
+
+    char8_t *const pHTMLRequestOne = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/index.html");
     assert(pHTMLRequestOne[14] == '\0');
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestOne);
 
-    server_fd = -1;
-    startTestServer(u8"tests/test_infrastructure/index2.html", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestTwo = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    char8_t *const pHTMLRequestTwo = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/index2.html");
     assert(pHTMLRequestTwo[107] == '\0');
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestTwo);
 
-    server_fd = -1;
-    startTestServer(u8"tests/test_infrastructure/emoji.txt", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestThree = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    char8_t *const pHTMLRequestThree = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/emoji.txt");
     assert(pHTMLRequestThree[25] == '\0');
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestThree);
 
-    server_fd = -1;
-    startTestServer(u8"tests/test_infrastructure/greek.txt", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestFour = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    char8_t *const pHTMLRequestFour = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/greek.txt");
     assert(pHTMLRequestFour[305] == '\0');
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestFour);
 
-    server_fd = -1;
-    startTestServer(u8"tests/test_infrastructure/Unit_testing.json", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestFive = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    char8_t *const pHTMLRequestFive = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/Unit_testing");
     assert(pHTMLRequestFive[210888] == '\0');
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestFive);
+
+    stop_http_server(server_pid);
 }
 
 void test_http_makeGETRequestAndReturnUTF8Response_basicRequest(void) {
-    static int_least32_t server_fd = -1;
-    static pthread_t server_thread; // NOLINT(misc-include-cleaner)
-    constexpr uint_least16_t port = 8080;
+    pid_t server_pid = start_http_server();
 
-    startTestServer(u8"tests/test_infrastructure/index.html", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestOne = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    if ((server_pid < 0) || (wait_for_server() != 0)) {
+        perror("Python HTTP server failed to start\n");
+        stop_http_server(server_pid);
+        assert(1 == 2 && "python server failed to initialize");
+    }
+
+    char8_t *const pHTMLRequestOne = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/index.html");
     assert(strncmp((const char *const)pHTMLRequestOne, "Hello, World!\n", 15) == 0);
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pHTMLRequestOne, 15) == 14);
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestOne);
 
-    server_fd = -1;
-    startTestServer(u8"tests/test_infrastructure/index2.html", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestTwo = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    char8_t *const pHTMLRequestTwo = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/index2.html");
     assert((strstr)((const char *const)pHTMLRequestTwo, "Localhost C Server") != nullptr);
     assert((strstr)((const char *const)pHTMLRequestTwo, "Hello, C!") != nullptr);
     assert((strstr)((const char *const)pHTMLRequestTwo, "<html>") != nullptr);
     assert((strstr)((const char *const)pHTMLRequestTwo, "This string does not exist") == nullptr);
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pHTMLRequestTwo, 108) == 107);
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestTwo);
+
+    stop_http_server(server_pid);
 }
 
 void test_http_makeGETRequestAndReturnUTF8Response_nonASCIIUTF8(void) {
-    static int_least32_t server_fd = -1;
-    static pthread_t server_thread; // NOLINT(misc-include-cleaner)
-    constexpr uint_least16_t port = 8080;
+    pid_t server_pid = start_http_server();
 
-    startTestServer(u8"tests/test_infrastructure/emoji.txt", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestOne = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    if ((server_pid < 0) || (wait_for_server() != 0)) {
+        perror("Python HTTP server failed to start\n");
+        stop_http_server(server_pid);
+        assert(1 == 2 && "python server failed to initialize");
+    }
+
+    char8_t *const pHTMLRequestOne = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/emoji.txt");
     assert(strncmp((const char *const)pHTMLRequestOne, "🫠🫨🫪🤌🇲🇶\n", 21) == 0);
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pHTMLRequestOne, 26) == 25);
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestOne);
 
-    server_fd = -1;
-    startTestServer(u8"tests/test_infrastructure/greek.txt", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestTwo = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    char8_t *const pHTMLRequestTwo = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/greek.txt");
     assert(strncmp((const char *const)pHTMLRequestTwo,
                    "ὁ δὲ ἀνδρεῖος ἀνέκπληκτος ὡς ἄνθρωπος. φοβήσεται μὲν οὖν καὶ τὰ τοιαῦτα, ὡς δεῖ δὲ καὶ ὡς ὁ λόγος ὑπομενεῖ τοῦ καλοῦ ἕνεκα· "
                    "τοῦτο γὰρ τέλος τῆς ἀρετῆς.\n",
                    306) == 0);
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pHTMLRequestTwo, 306) == 305);
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestTwo);
+
+    stop_http_server(server_pid);
 }
 
 void test_http_makeGETRequestAndReturnUTF8Response_longHTMLPage(void) {
-    static int_least32_t server_fd = -1;
-    static pthread_t server_thread; // NOLINT(misc-include-cleaner)
-    constexpr uint_least16_t port = 8080;
+    pid_t server_pid = start_http_server();
 
-    startTestServer(u8"tests/test_infrastructure/Unit_testing.json", &server_fd, &server_thread, port);
-    char8_t *const pHTMLRequestOne = makeGETRequestAndReturnUTF8Response(u8"localhost:8080");
+    if ((server_pid < 0) || (wait_for_server() != 0)) {
+        perror("Python HTTP server failed to start\n");
+        stop_http_server(server_pid);
+        assert(1 == 2 && "python server failed to initialize");
+    }
+
+    char8_t *const pHTMLRequestOne = makeGETRequestAndReturnUTF8Response(u8"localhost:8080/wiki/Unit_testing");
     assert((strstr)((const char *const)pHTMLRequestOne,
                     "<p><b>Unit testing</b>, also known as <b>component</b> or <b>module testing</b>, is a form of <a "
                     "href=\\\"/wiki/Software_testing\\\" title=\\\"Software testing\\\">software testing</a> by which isolated <a "
@@ -227,8 +225,9 @@ void test_http_makeGETRequestAndReturnUTF8Response_longHTMLPage(void) {
                                                         "which isolated source code is tested to validate expected behavior.") == nullptr);
     // cppcheck-suppress assertWithSideEffect
     assert(strnlen((const char *const)pHTMLRequestOne, 210889) == 210888);
-    stopTestServer(&server_fd, &server_thread);
     free(pHTMLRequestOne);
+
+    stop_http_server(server_pid);
 }
 
 void test_http_makeGETRequestAndReturnUTF8Response_exitOnFailedRequest(void) {

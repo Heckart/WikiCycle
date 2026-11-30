@@ -2,7 +2,6 @@
 #include "include/integrationTest_wikiStringSearch_orderedStrictHashTable.h"
 #include "include/regressionTest_wikiStringSearch.h"
 #include "include/unitTest_http.h"
-#include "include/unitTest_localhost_http_server.h"
 #include "include/unitTest_orderedStrictHashTable.h"
 #include "include/unitTest_read_file_to_string.h"
 #include "include/unitTest_wikiStringSearch.h"
@@ -23,22 +22,6 @@ int main(void) {
     //                                                                                                                                               |
     (void)fputs(MAGENTA "Starting unit tests" RESET "\n", stderr); //                                                                                |
     //                                                                                                                                               |
-    // == UNIT TESTS - START localhost_http_server ===============================================================================                   |
-    //                                                                                                                           |                   |
-    (void)fputs(MAGENTA "Starting unit tests for localhost_http_server" RESET "\n", stderr); //                                  |                   |
-    //                                                                                                                           |                   |
-    // === UNIT TESTS - localhost_http_server - START whole package ==========================================                   |                   |
-    (void)fputs(MAGENTA "Starting unit tests for localhost_http_server whole package" RESET "\n", stderr); //|                   |                   |
-    test_localhost_http_server_serves_proper_file();     //                                                  |                   |                   |
-    test_localhost_http_server_start_stop_start_again(); //                                                  |                   |                   |
-    test_localhost_http_server_nonASCII_UTF8();          //                                                  |                   |                   |
-    test_localhost_http_server_nonexistent_file();       //                                                  |                   |                   |
-    test_localhost_http_server_serve_multiple_files();   //                                                  |                   |                   |
-    (void)fputs(GREEN "Unit tests for localhost_http_server whole package passed" RESET "\n", stderr); //    |                   |                   |
-    // === UNIT TESTS - localhost_http_server - END complete package =========================================                   |                   |
-    //                                                                                                                           |                   |
-    (void)fputs(GREEN "All unit tests for localhost_http_server passed" RESET "\n", stderr); //                                  |                   |
-    //                                                                                                                           |                   |
     // == UNIT TESTS - END localhost_http_server =================================================================================                   |
     //                                                                                                                                               |
     // == UNIT TESTS - START read_file_from_string ===============================================================================                   |
