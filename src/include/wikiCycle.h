@@ -14,7 +14,7 @@
 // Modifies:   Nothing existing. On AMD64, allocates 322 bytes on the heap for the URL pointer + (24 + 8*bucket_size) bytes on the heap for
 //             construction of the OSHT + (16 + node_name's UTF-8 bytes) bytes on the heap for each inserted article URL. For each URL allocates and
 //             deallocates (1 + the captured URL slug's UTF-8 bytes) bytes on the heap.
-// Tests:      Not implemented yet.
+// Tests:      tests/e2e
 // Status:     Done.
 OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t *const restrict pArticle_name,
                                       const char8_t *const restrict pPre_slug_url, const char8_t *const restrict pPost_slug_url);
@@ -24,7 +24,7 @@ OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t 
 // Returns:    Nothing.
 // Exits:      No.
 // Modifies:   Nothing
-// Tests:      Not implemented yet.
+// Tests:      None.
 // Status:     Done.
 void printWikiCycle(const OrderedStrictHashTable *const restrict pWiki_cycle, const char8_t *const restrict pDuped_article);
 
@@ -36,7 +36,7 @@ void printWikiCycle(const OrderedStrictHashTable *const restrict pWiki_cycle, co
 // Returns:    true if the node being processed is inside the cyclic nodes, else false (used for the cyclic arrows to the side of the boxes).
 // Exits:      No.
 // Modifies:   Nothing
-// Tests:      Not implemented yet.
+// Tests:      None.
 // Status:     Done.
 bool printBox(const OrderedStrictHashTable *const restrict pWiki_cycle, const OrderedStrictHashTableNode *const restrict pWiki_node,
               const char8_t *const restrict pDuped_article, const uint_least8_t box_length, const uint_least16_t box_height, const bool inside_cycle);
@@ -50,7 +50,7 @@ bool printBox(const OrderedStrictHashTable *const restrict pWiki_cycle, const Or
 // Returns:    true if the node being processed is inside the cyclic nodes, else false (used for the cyclic arrows to the side of the boxes).
 // Exits:      No.
 // Modifies:   Nothing
-// Tests:      Not implemented yet.
+// Tests:      None.
 // Status:     Done.
 bool handleCyclePrinting(const uint_least8_t title_length, const uint_least8_t max_title_line_length, const uint_fast16_t line_count,
                          const OrderedStrictHashTableNode *const restrict pWiki_node, const OrderedStrictHashTable *const restrict pWiki_cycle,

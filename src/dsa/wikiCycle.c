@@ -50,6 +50,7 @@ OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t 
         defer { free(pArticle_contents); }
 
         int_least64_t offset = 0;
+        free(pCurrent_article_title);
         pCurrent_article_title = getWikiTitle(pArticle_contents, &offset);
         if (pCurrent_article_title == nullptr) {
             // flawfinder: ignore; constant format printf

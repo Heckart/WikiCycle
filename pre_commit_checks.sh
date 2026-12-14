@@ -5,7 +5,7 @@ BIPurple='\033[1;35m'
 NC='\033[0m'
 TEST_COMPILER_FLAGS="-std=c2y -fdefer-ts -lcurl -Og -g3 -march=native -pipe"
 RELEASE_COMPILER_FLAGS="-std=c2y -fdefer-ts -lcurl -O3 -flto -march=native -pipe"
-TEST_SOURCE_FILES="tests/*.c src/dsa/*.c tests/test_infrastructure/*.c tests/unit/*.c tests/regression/*.c tests/integration/*.c"
+TEST_SOURCE_FILES="tests/*.c src/dsa/*.c tests/test_infrastructure/*.c tests/unit/*.c tests/regression/*.c tests/integration/*.c tests/e2e/*.c"
 TEST_INCLUDE_FILES="src/include/*.h tests/include/*.h"
 RELEASE_SOURCE_FILES="src/*.c src/dsa/*.c"
 RELEASE_INCLUDE_FILES="src/include/*.h"
@@ -43,7 +43,7 @@ echo -e "${BIPurple}Done.\n"
 echo -e "${BIPurple}Running static analysis suite..."
 
 echo -e "${NC}Running cppcheck static analysis..."
-cppcheck -v --platform=unix64 --language=c --std=c2y --check-level=exhaustive --enable=all --inconclusive --safety --library=posix --error-exitcode=9 --inline-suppr --suppress=missingIncludeSystem --output-file=cppcheck_report.txt src/*.c src/dsa/*.c tests/*.c tests/test_infrastructure/*.c tests/unit/*.c >/dev/null 2>&1
+cppcheck -v --platform=unix64 --language=c --std=c2y --check-level=exhaustive --enable=all --inconclusive --safety --library=posix --error-exitcode=9 --inline-suppr --suppress=missingIncludeSystem --output-file=cppcheck_report.txt src/*.c src/dsa/*.c tests/*.c tests/test_infrastructure/*.c tests/unit/*.c tests/regression/*.c tests/integration/*.c tests/e2e/*.c >/dev/null 2>&1
 rc="${?}"
 if (("${rc}" == 0)); then
     echo -e "${BGreen}cppcheck static analysis passed."
@@ -54,7 +54,7 @@ else
 fi
 
 echo -e "${NC}Running flawfinder static analysis..."
-flawfinder --minlevel=0 --error-level=0 src/*.c src/dsa/*.c src/include/*.h tests/*.c tests/unit/*.c tests/test_infrastructure/*.c tests/include/*.h >flawfinder_report.txt 2>&1
+flawfinder --minlevel=0 --error-level=0 src/*.c src/dsa/*.c src/include/*.h tests/*.c tests/unit/*.c tests/test_infrastructure/*.c tests/regression/*.c tests/integration/*.c tests/e2e/*.c tests/include/*.h >flawfinder_report.txt 2>&1
 rc="${?}"
 if (("${rc}" == 0)); then
     echo -e "${BGreen}flawfinder static analysis passed."
@@ -65,7 +65,7 @@ else
 fi
 
 echo -e "${NC}Running lizard static analysis..."
-lizard -V --sort cyclomatic_complexity -o lizard_report.txt src/*.c src/dsa/*.c src/include/*.h tests/*.c tests/test_infrastructure/*.c tests/unit/*.c tests/include/*.h >/dev/null 2>&1
+lizard -V --sort cyclomatic_complexity -o lizard_report.txt src/*.c src/dsa/*.c src/include/*.h tests/*.c tests/test_infrastructure/*.c tests/unit/*.c tests/regression/*.c tests/integration/*.c tests/e2e/*.c tests/include/*.h >/dev/null 2>&1
 rc="${?}"
 if (("${rc}" == 0)); then
     echo -e "${BGreen}lizard static analysis passed."
@@ -88,7 +88,7 @@ else
 fi
 
 echo -e "${NC}Running clang-tidy static analysis..."
-clang-tidy --config-file=.clang-tidy --warnings-as-errors=* --format-style=file --experimental-custom-checks src/dsa/*.c src/include/*.h src/*.c tests/*.c tests/unit/*.c tests/include/*.h tests/test_infrastructure/*.c >clang-tidy_report.txt 2>&1
+clang-tidy --config-file=.clang-tidy --warnings-as-errors=* --format-style=file --experimental-custom-checks src/dsa/*.c src/include/*.h src/*.c tests/*.c tests/unit/*.c tests/include/*.h tests/test_infrastructure/*.c tests/regression/*.c tests/integration/*.c tests/e2e/*.c >clang-tidy_report.txt 2>&1
 rc="${?}"
 if (("${rc}" == 0)); then
     echo -e "${BGreen}clang-tidy static analysis passed."

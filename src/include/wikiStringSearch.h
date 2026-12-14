@@ -20,7 +20,7 @@ bool stringHasNAdditionalLength(const char8_t *const restrict pString, const int
 // Returns:    A null-terminated char8_t* with the article title if one is found, else nullptr.
 // Exits:      No.
 // Modifies:   Updates pGlobal_offset. On AMD64, allocates (1 + pWiki_article's title's UTF-8 bytes) bytes to the heap.
-// Tests:      tests/unit.
+// Tests:      tests/unit, tests/integration
 // Status:     Done.
 char8_t *getWikiTitle(const char8_t *const restrict pWiki_article, int_least64_t *const restrict pGlobal_offset);
 
@@ -30,7 +30,7 @@ char8_t *getWikiTitle(const char8_t *const restrict pWiki_article, int_least64_t
 // Returns:    An int_least64_t with the index after the first valid <p> tag, else -1
 // Exits:      No.
 // Modifies:   Nothing.
-// Tests:      tests/unit.
+// Tests:      tests/unit, tests/regression
 // Status:     Done.
 int_least64_t getIndexOfFirstWikiParagraph(const char8_t *const restrict pWiki_article, const int_least64_t global_offset);
 
@@ -53,7 +53,7 @@ bool maintainPunctuationCounts(const char8_t wiki_char, uint_fast8_t *const rest
 // Returns:    A null-terminated char8_t* with the URL slug of the next wiki article if found, else nullptr.
 // Exits:      No.
 // Modifies:   On AMD64, allocates (1 + the captured URL slug's UTF-8 bytes) bytes to the heap.
-// Tests:      tests/unit.
+// Tests:      tests/unit, tests/integration
 // Status:     Done.
 char8_t *getNextWikiArticleSlugFromWikiParagraph(const char8_t *const restrict pWiki_article, const int_least64_t global_offset);
 

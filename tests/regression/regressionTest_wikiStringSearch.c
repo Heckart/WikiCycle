@@ -5,6 +5,7 @@
 #include <stddefer.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <uchar.h>
 
 void test_getIndexOfFirstWikiParagraph_pTagInTable(void) {
     /* Fixed on 11/26/26: Wikipedia articles that have tables on the side were incorrectly taking the fist link from the table instead of the first
@@ -17,5 +18,6 @@ void test_getIndexOfFirstWikiParagraph_pTagInTable(void) {
     constexpr uint_least64_t fake_global_index = 58;
     char8_t *const pTest_article = read_file_to_string(u8"tests/test_infrastructure/serve/United_States_House_of_Representatives.json");
     defer { free(pTest_article); }
+    // cppcheck-suppress deallocuse
     assert(getIndexOfFirstWikiParagraph(pTest_article, fake_global_index) == 119060);
 }

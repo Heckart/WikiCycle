@@ -1,0 +1,7 @@
+// Copyright 2026 Ethan Heckart
+#ifndef WIKICYCLE_TESTS_INCLUDE_E2ETEST_WIKICYCLE_H_
+#define WIKICYCLE_TESTS_INCLUDE_E2ETEST_WIKICYCLE_H_
+
+void test_wikiCycle_determineCycle(void);
+
+#endif // WIKICYCLE_TESTS_INCLUDE_E2ETEST_WIKICYCLE_H_

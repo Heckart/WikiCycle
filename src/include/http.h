@@ -18,7 +18,7 @@ typedef struct CurlString {
 // Returns:    A CurlString* with size 0, containing a null byte.
 // Exits:      Exit(9) if malloc of the CurlString char8_t pointers fail.
 // Modifies:   Nothing existing. On AMD64, allocates (20) bytes on the heap.
-// Tests:      Not implemented yet.
+// Tests:      tests/unit
 // Status:     Done.
 CurlString *createCurlString(void);
 
@@ -28,7 +28,7 @@ CurlString *createCurlString(void);
 // Exits:      No.
 // Modifies:   Frees all memory pointed to by the passed CurlString. On AMD64, deallocates (20 + pHTTP_response's UTF-8 character byte count) bytes
 //             from the heap.
-// Tests:      Not implemented yet.
+// Tests:      tests/unit
 // Status:     Done.
 void destroyCurlString(CurlString *const restrict pCurlString);
 
@@ -41,7 +41,7 @@ void destroyCurlString(CurlString *const restrict pCurlString);
 // Exits:      Exit(9) if realloc of the updated output CurlString fails.
 // Modifies:   The output CurlString is expanded with the newly delivered data. On AMD64, reallocates an additional (input_count * data_length)
 //             bytes to pOutput on the heap.
-// Tests:      Not implemented yet.
+// Tests:      tests/unit
 // Status:     Done.
 size_t curlWriteCallback(const void *const pReceived_data, const size_t input_count, const size_t data_length, void *const pOutput);
 
@@ -52,9 +52,8 @@ size_t curlWriteCallback(const void *const pReceived_data, const size_t input_co
 //             curlWriteCallBack and createCurlString which can fail and Exit().
 // Modifies:   Nothing existing. Calls curlWriteCallBack and createCurlString which, on AMD64, allocates total of (20 + pUrl response's UTF-8
 //             character byte count) bytes on the heap.
-// Tests:      Not implemented yet.
-// Status:     Add timeout logic or some other type of more graceful error handling if any curl steps fail. Make a better effort to fully follow the
-//             wiki policy https://wikitech.wikimedia.org/wiki/Robot_policy
+// Tests:      tests/unit, tests/integration
+// Status:     Add timeout logic or some other type of more graceful error handling if any curl steps fail.
 char8_t *makeGETRequestAndReturnUTF8Response(const char8_t *const pUrl);
 
 #endif // WIKICYCLE_SRC_INCLUDE_HTTP_H_

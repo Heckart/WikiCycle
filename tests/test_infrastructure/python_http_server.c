@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "../include/python_http_server.h"
 #include <arpa/inet.h>
+#include <netinet/in.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -31,8 +32,8 @@ pid_t start_http_server(void) { // NOLINT(misc-include-cleaner)
 }
 
 int_least32_t wait_for_server(void) {
+    // NOLINT(misc-include-cleaner)
     struct sockaddr_in addr = {
-        // NOLINT(misc-include-cleaner)
         .sin_family = AF_INET,
         .sin_port = htons(8080), // NOLINT(misc-include-cleaner)
     };

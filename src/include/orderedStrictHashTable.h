@@ -29,7 +29,7 @@ typedef struct OrderedStrictHashTable {
 // Returns:    A uint_least32_t hash for the passed char8_t*, that falls within the bucket size of the passed table*.
 // Exits:      No.
 // Modifies:   Nothing.
-// Tests:      None.
+// Tests:      tests/unit
 // Status:     Done.
 uint_least32_t calcHash(const char8_t *const restrict pNode_name, const OrderedStrictHashTable *const restrict pTable);
 
@@ -38,7 +38,7 @@ uint_least32_t calcHash(const char8_t *const restrict pNode_name, const OrderedS
 // Returns:    An OrderedStrictHashTable* pointing to the newly defined table.
 // Exits:      Exit(8) if bucket_size is <= 0. Exit(9) if malloc of the OSHT pointer fails.
 // Modifies:   Nothing existing. On AMD64, allocates (24 + 8*bucket_size) bytes on the heap.
-// Tests:      tests/unit
+// Tests:      tests/unit, tests/integration
 // Status:     Done.
 OrderedStrictHashTable *createOSHT(const uint_least32_t bucket_size);
 
@@ -48,7 +48,7 @@ OrderedStrictHashTable *createOSHT(const uint_least32_t bucket_size);
 // Exits:      No.
 // Modifies:   Frees all memory pointed to by the passed OSHT. On AMD64 deallocatets (24 + 8*bucket_size + (16*total occupied buckets + total
 //             node_name UTF-8 bytes))) bytes from the heap.
-// Tests:      tests/unit
+// Tests:      tests/unit tests/integration
 // Status:     Done.
 void destroyOSHT(OrderedStrictHashTable *const restrict pTable);
 
@@ -70,7 +70,7 @@ static inline bool hashExistsInOSHT(const OrderedStrictHashTable *const restrict
 // Returns:    0 if insertion is successful, 1 if a duplicate node insertion was attempted.
 // Exits:      Exit(2) if there is a collision, Exit(9) if malloc of the OSHTNode fails.
 // Modifies:   The OSHT gains a new node. On AMD64 allocates (16 + node_name's UTF-8 bytes) bytes to the heap.
-// Tests:      tests/unit
+// Tests:      tests/unit, tests/integration
 // Status:     Improve collision print message once applicable.
 enum insertionRC insertToOSHT(OrderedStrictHashTable *const restrict pTable, const char8_t *const restrict pNode_name);
 

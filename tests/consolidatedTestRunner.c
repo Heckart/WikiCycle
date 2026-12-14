@@ -1,3 +1,4 @@
+#include "include/e2eTest_wikiCycle.h"
 #include "include/integrationTest_http_wikiStringSearch.h"
 #include "include/integrationTest_wikiStringSearch_orderedStrictHashTable.h"
 #include "include/regressionTest_wikiStringSearch.h"
@@ -206,6 +207,23 @@ int main(void) {
     (void)fputs(GREEN "All integration tests passed" RESET "\n", stderr); //                                                                         |
     //                                                                                                                                               |
     // === END INTEGRATION TESTS =====================================================================================================================
+
+    // === START E2E TESTS ===========================================================================================================================
+    //                                                                                                                                               |
+    (void)fputs(MAGENTA "Starting E2E tests" RESET "\n", stderr); //                                                                                 |
+    //                                                                                                                                               |
+    // == E2E TESTS - START wikiCycle ============================================================================================                   |
+#ifndef MSAN_SKIP                                                               //                                               |                   |
+    (void)fputs(MAGENTA "Starting E2E tests for wikiCycle" RESET "\n", stderr); //                                               |                   |
+    test_wikiCycle_determineCycle();                                            //                                               |                   |
+    (void)fputs(GREEN "All E2E tests for wikiCycle passed" RESET "\n", stderr); //                                               |                   |
+#endif                                                                          //                                               |                   |
+    // == E2E TESTS - END wikiCycle ==============================================================================================                   |
+    //                                                                                                                                               |
+    (void)fputs(GREEN "All E2E tests passed" RESET "\n", stderr); //                                                                                 |
+    //                                                                                                                                               |
+    // === END E2E TESTS =============================================================================================================================
+
     (void)fputs(MAGENTA "Complete test suite passed" RESET "\n", stderr);
 
     return 0;
