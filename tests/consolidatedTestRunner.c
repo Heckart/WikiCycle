@@ -5,6 +5,7 @@
 #include "include/unitTest_http.h"
 #include "include/unitTest_orderedStrictHashTable.h"
 #include "include/unitTest_read_file_to_string.h"
+#include "include/unitTest_wikiCycle.h"
 #include "include/unitTest_wikiStringSearch.h"
 #include <stdio.h>
 #define GREEN "\x1b[32m"
@@ -165,6 +166,23 @@ int main(void) {
     (void)fputs(GREEN "All unit tests for wikiStringSearch passed" RESET "\n", stderr); //                                       |                   |
     //                                                                                                                           |                   |
     // === UNIT TESTS - END wikiStringSearch =====================================================================================                   |
+    //                                                                                                                                               |
+    // == UNIT TESTS - START wikiCycle ===========================================================================================                   |
+    //                                                                                                                           |                   |
+    (void)fputs(MAGENTA "Starting unit tests for wikiCycle" RESET "\n", stderr); //                                              |                   |
+    //                                                                                                                           |                   |
+    // === UNIT TESTS - wikiCycle - START cutDownToSlug ======================================================                   |                   |
+    (void)fputs(MAGENTA "Starting unit tests for cutDownToSlug" RESET "\n", stderr); //                      |                   |                   |
+    test_cutDownToSlug_notFullLink();                                                //                      |                   |                   |
+    test_cutDownToSlug_fullLinks();                                                  //                      |                   |                   |
+    test_cutDownToSlug_linksWithHTTPS();                                             //                      |                   |                   |
+    test_cutDownToSlug_linksWithQuestionmark();                                      //                      |                   |                   |
+    (void)fputs(GREEN "Unit tests for cutDownToSlug passed" RESET "\n", stderr);     //                      |                   |                   |
+    // === UNIT TESTS - wikiCycle - END cutDownToSlug ========================================================                   |                   |
+    //                                                                                                                           |                   |
+    (void)fputs(GREEN "All unit tests for wikiCycle passed" RESET "\n", stderr); //                                              |                   |
+    //                                                                                                                           |                   |
+    // == UNIT TESTS - END wikiCycle =============================================================================================                   |
     //                                                                                                                                               |
     (void)fputs(GREEN "All unit tests passed" RESET "\n", stderr); //                                                                                |
     //                                                                                                                                               |

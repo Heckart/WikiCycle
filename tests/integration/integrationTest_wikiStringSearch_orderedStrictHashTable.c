@@ -6,6 +6,9 @@
 #include "../include/read_file_to_string.h"
 #include <assert.h>
 #include <bsd/string.h>
+#ifdef MSAN_INCLUDE // getting false positives from clang's memory sanitizer because strlcat is uninstrumented by msan
+#include <sanitizer/msan_interface.h>
+#endif
 #include <stddefer.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -37,6 +40,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_one = getWikiTitle(pArticle_one, &fake_global_index);
     defer { free(pTitle_one); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_one, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_one) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pStart_node->pNode_name, (const char *const)pTitle_one, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -50,6 +56,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_two = getWikiTitle(pArticle_two, &fake_global_index);
     defer { free(pTitle_two); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_two, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_two) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pStart_node->pNode_name, (const char *const)pTitle_one, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -63,6 +72,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_three = getWikiTitle(pArticle_three, &fake_global_index);
     defer { free(pTitle_three); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_three, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_three) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_three, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -75,6 +87,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_four = getWikiTitle(pArticle_four, &fake_global_index);
     defer { free(pTitle_four); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_four, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_four) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_four, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -87,6 +102,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_five = getWikiTitle(pArticle_five, &fake_global_index);
     defer { free(pTitle_five); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_five, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_five) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_five, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -99,6 +117,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_six = getWikiTitle(pArticle_six, &fake_global_index);
     defer { free(pTitle_six); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_six, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_six) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_six, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -111,6 +132,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_redirect = getWikiTitle(pArticle_redirect, &fake_global_index);
     defer { free(pTitle_redirect); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_redirect, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_redirect) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_redirect, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -123,6 +147,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_seven = getWikiTitle(pArticle_seven, &fake_global_index);
     defer { free(pTitle_seven); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_seven, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_seven) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_seven, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -135,6 +162,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_eight = getWikiTitle(pArticle_eight, &fake_global_index);
     defer { free(pTitle_eight); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_eight, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_eight) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_eight, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -147,6 +177,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_nine = getWikiTitle(pArticle_nine, &fake_global_index);
     defer { free(pTitle_nine); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_nine, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_nine) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_nine, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -160,6 +193,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     char8_t *const pTitle_ten = getWikiTitle(pArticle_ten, &fake_global_index);
     fake_global_index = 0;
     defer { free(pTitle_ten); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_ten, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_ten) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_ten, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -173,6 +209,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleOne(void) {
     char8_t *const pTitle_eleven = getWikiTitle(pArticle_eleven, &fake_global_index);
     fake_global_index = 0;
     defer { free(pTitle_eleven); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_eleven, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_eleven) == DUPLICATE_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_ten, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -189,6 +228,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleTwo(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_one = getWikiTitle(pArticle_one, &fake_global_index);
     defer { free(pTitle_one); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_one, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_one) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pStart_node->pNode_name, (const char *const)pTitle_one, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -202,6 +244,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleTwo(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_two = getWikiTitle(pArticle_two, &fake_global_index);
     defer { free(pTitle_two); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_two, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_two) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pStart_node->pNode_name, (const char *const)pTitle_one, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -215,6 +260,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleTwo(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_three = getWikiTitle(pArticle_three, &fake_global_index);
     defer { free(pTitle_three); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_three, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_three) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_three, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -227,6 +275,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleTwo(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_four = getWikiTitle(pArticle_four, &fake_global_index);
     defer { free(pTitle_four); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_four, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_four) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_four, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -239,6 +290,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleTwo(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_five = getWikiTitle(pArticle_five, &fake_global_index);
     defer { free(pTitle_five); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_five, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_five) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_five, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -251,6 +305,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleTwo(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_six = getWikiTitle(pArticle_six, &fake_global_index);
     defer { free(pTitle_six); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_six, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_six) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_six, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -263,6 +320,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleTwo(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle_seven = getWikiTitle(pArticle_seven, &fake_global_index);
     defer { free(pTitle_seven); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_seven, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_seven) == SUCCESSFUL_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_seven, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);
@@ -276,6 +336,9 @@ void test_wikiStringSearch_orderedStrictHashTable_findCycleTwo(void) {
     char8_t *const pTitle_eight = getWikiTitle(pArticle_eight, &fake_global_index);
     fake_global_index = 0;
     defer { free(pTitle_eight); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle_eight, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     // cppcheck-suppress deallocuse
     assert(insertToOSHT(pTable, pTitle_eight) == DUPLICATE_NODE_INSERTION);
     assert(strncmp((const char *const)pTable->pTail_node->pNode_name, (const char *const)pTitle_seven, LONGEST_WIKI_ARTICLE_NAME + 1) == 0);

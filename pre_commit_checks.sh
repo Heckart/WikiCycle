@@ -3,8 +3,8 @@ BGreen='\033[1;32m'
 BIRed='\033[1;91m'
 BIPurple='\033[1;35m'
 NC='\033[0m'
-TEST_COMPILER_FLAGS="-std=c2y -fdefer-ts -lcurl -Og -g3 -march=native -pipe"
-RELEASE_COMPILER_FLAGS="-std=c2y -fdefer-ts -lcurl -O3 -flto -march=native -pipe"
+TEST_COMPILER_FLAGS="-std=c2y -lbsd -fdefer-ts -lcurl -Og -g3 -march=native -pipe"
+RELEASE_COMPILER_FLAGS="-std=c2y -lbsd -fdefer-ts -lcurl -O3 -flto -march=native -pipe"
 TEST_SOURCE_FILES="tests/*.c src/dsa/*.c tests/test_infrastructure/*.c tests/unit/*.c tests/regression/*.c tests/integration/*.c tests/e2e/*.c"
 TEST_INCLUDE_FILES="src/include/*.h tests/include/*.h"
 RELEASE_SOURCE_FILES="src/*.c src/dsa/*.c"
@@ -225,7 +225,7 @@ fi
 
 if [[ "${SANITIZER_COMPILER}" == "clang" ]]; then
     echo -e "${NC}Running ${SANITIZER_COMPILER} memory sanitizer dynamic analysis..."
-    clang ${TEST_COMPILER_FLAGS} -fsanitize=memory -DMSAN_SKIP -fno-omit-frame-pointer -fno-optimize-sibling-calls ${TEST_SOURCE_FILES} -I ${TEST_INCLUDE_FILES}
+    clang ${TEST_COMPILER_FLAGS} -fsanitize=memory -DMSAN_SKIP -DMSAN_INCLUDE -fno-omit-frame-pointer -fno-optimize-sibling-calls ${TEST_SOURCE_FILES} -I ${TEST_INCLUDE_FILES}
     ./a.out >memory_report.txt 2>&1
     rc="${?}"
     if (("${rc}" == 0)); then

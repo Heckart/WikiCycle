@@ -2,6 +2,10 @@
 #include "../../src/include/wikiStringSearch.h"
 #include "../include/read_file_to_string.h"
 #include <assert.h>
+#ifdef MSAN_INCLUDE // getting false positives from clang's memory sanitizer because strlcat is uninstrumented by msan
+#include "../../src/include/returnCodes.h"
+#include <sanitizer/msan_interface.h>
+#endif
 #include <stddefer.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -44,6 +48,9 @@ void test_getWikiTitle_pagesWithTitles(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle = getWikiTitle(pUnit_testing, &fake_global_index);
     defer { free(pTitle); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     assert(strncmp((const char *const)pTitle, "Unit testing", 13) == 0);
     fake_global_index = 0;
 
@@ -51,6 +58,9 @@ void test_getWikiTitle_pagesWithTitles(void) {
     defer { free(pKnowledge); }
     char8_t *const pTitle2 = getWikiTitle(pKnowledge, &fake_global_index);
     defer { free(pTitle2); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle2, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     assert(strncmp((const char *const)pTitle2, "Knowledge", 10) == 0);
 }
 
@@ -191,12 +201,18 @@ void test_getNextWikiArticleSlugFromWikiParagraph_linkExists(void) {
     [[clang::suppress]] // analyzer doesnt understand defer yet
     char8_t *const pTitle = getNextWikiArticleSlugFromWikiParagraph(pUnit_testing, 0);
     defer { free(pTitle); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     assert(strncmp((const char *const)pTitle, "Software_testing", 22) == 0);
 
     char8_t *const pKnowledge = read_file_to_string(u8"tests/test_infrastructure/serve/Knowledge");
     defer { free(pKnowledge); }
     char8_t *const pTitle2 = getNextWikiArticleSlugFromWikiParagraph(pKnowledge, 0);
     defer { free(pTitle2); }
+#ifdef MSAN_INCLUDE
+    __msan_unpoison(pTitle2, LONGEST_WIKI_ARTICLE_NAME);
+#endif
     assert(strncmp((const char *const)pTitle2, "Belief", 7) == 0);
 }
 
