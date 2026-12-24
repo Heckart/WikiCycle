@@ -19,6 +19,16 @@
 OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t *const restrict pArticle_name,
                                       const char8_t *const restrict pPre_slug_url, const char8_t *const restrict pPost_slug_url);
 
+// Purpose:    Determine if a string is a full wikipedia url, if so, modify to only include the slug
+// Parameters: A char8_t* that may or may not contain a full wikipedia article link (i.e. *wikipedia.(org|com)/wiki/).
+// Returns:    Nothing. String is modified in place.
+// Exits:      Exit(9) if malloc of the new slug pointers fail.
+// Modifies:   The passed string may be reduced to just an article slug. On AMD64, allocates and deallocates 255 bytes for the slug and two bytes for
+//             a character to be appended while the slug is built.
+// Tests:      tests/unit
+// Status:     Done.
+void cutDownToSlug(char8_t *const restrict pUser_entered_url);
+
 // Purpose:    Given an OSHT, print a representation of the node order to the terminal.
 // Parameters: An OrderedStrictHashTable* containing the wiki cycle, a char8_t* with the name of the duplicated article.
 // Returns:    Nothing.
@@ -26,7 +36,7 @@ OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t 
 // Modifies:   Nothing
 // Tests:      None.
 // Status:     Done.
-void printWikiCycle(const OrderedStrictHashTable *const restrict pWiki_cycle, const char8_t *const restrict pDuped_article);
+static void printWikiCycle(const OrderedStrictHashTable *const restrict pWiki_cycle, const char8_t *const restrict pDuped_article);
 
 // Purpose:    Print a box to the terminal for an individual article. A max width is enforced with text wrapping for long names. Non-wrapped names are
 //             centered in the box.
@@ -38,8 +48,9 @@ void printWikiCycle(const OrderedStrictHashTable *const restrict pWiki_cycle, co
 // Modifies:   Nothing
 // Tests:      None.
 // Status:     Done.
-bool printBox(const OrderedStrictHashTable *const restrict pWiki_cycle, const OrderedStrictHashTableNode *const restrict pWiki_node,
-              const char8_t *const restrict pDuped_article, const uint_least8_t box_length, const uint_least16_t box_height, const bool inside_cycle);
+static bool printBox(const OrderedStrictHashTable *const restrict pWiki_cycle, const OrderedStrictHashTableNode *const restrict pWiki_node,
+                     const char8_t *const restrict pDuped_article, const uint_least8_t box_length, const uint_least16_t box_height,
+                     const bool inside_cycle);
 
 // Purpose:    After the box itslef has been printed, determine if the box is inside the cycle and print the cycle arrow if necessary. This is
 //             separate from printBox to simplify it a bit.
@@ -52,8 +63,8 @@ bool printBox(const OrderedStrictHashTable *const restrict pWiki_cycle, const Or
 // Modifies:   Nothing
 // Tests:      None.
 // Status:     Done.
-bool handleCyclePrinting(const uint_least8_t title_length, const uint_least8_t max_title_line_length, const uint_fast16_t line_count,
-                         const OrderedStrictHashTableNode *const restrict pWiki_node, const OrderedStrictHashTable *const restrict pWiki_cycle,
-                         const uint_least16_t box_height, const char8_t *const restrict pDuped_article, const bool inside_cycle);
+static bool handleCyclePrinting(const uint_least8_t title_length, const uint_least8_t max_title_line_length, const uint_fast16_t line_count,
+                                const OrderedStrictHashTableNode *const restrict pWiki_node, const OrderedStrictHashTable *const restrict pWiki_cycle,
+                                const uint_least16_t box_height, const char8_t *const restrict pDuped_article, const bool inside_cycle);
 
 #endif // WIKICYCLE_SRC_INCLUDE_WIKICYCLE_H_

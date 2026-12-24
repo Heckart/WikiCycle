@@ -1,5 +1,6 @@
 #include "../include/wikiStringSearch.h"
 #include "../include/returnCodes.h"
+#include <bsd/string.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,8 +50,7 @@ char8_t *getWikiTitle(const char8_t *const restrict pWiki_article, int_least64_t
 
     *pGlobal_offset = title_index + article_title_length;
     char8_t *const pArticle_title = malloc(article_title_length + 1);
-    // flawfinder: ignore; we know that everything passed to this function will be null-terminated
-    strncpy((char *const)pArticle_title, (const char *const)pWiki_article + title_index, article_title_length);
+    strlcpy((char *const)pArticle_title, (const char *const)pWiki_article + title_index, article_title_length + 1);
     pArticle_title[article_title_length] = '\0';
 
     return pArticle_title;
@@ -76,11 +76,10 @@ int_least64_t getIndexOfFirstWikiParagraph(const char8_t *const restrict pWiki_a
                 if (!stringHasNAdditionalLength(pWiki_article, index, p_tag_length)) {
                     return -1;
                 }
-                if (stringHasNAdditionalLength(pWiki_article, index, table_tag_start_length)) {
-                    if (strncmp((const char *const)pWiki_article + index + 1, "table", table_tag_start_length) == 0) {
-                        inside_table = true;
-                        continue;
-                    }
+                if (stringHasNAdditionalLength(pWiki_article, index, table_tag_start_length) &&
+                    (strncmp((const char *const)pWiki_article + index + 1, "table", table_tag_start_length) == 0)) {
+                    inside_table = true;
+                    continue;
                 }
                 if (strncmp((const char *const)pWiki_article + index + 1, "p>", p_tag_length) == 0) {
                     return index + p_tag_length + 1;
@@ -164,8 +163,7 @@ char8_t *getNextWikiArticleSlugFromWikiParagraph(const char8_t *const restrict p
     }
 
     char8_t *const pNext_link = malloc(link_length + 1);
-    // flawfinder: ignore; we know that everything passed to this function will be null-terminated
-    strncpy((char *const)pNext_link, (const char *const)pWiki_article + link_offset, link_length);
+    strlcpy((char *const)pNext_link, (const char *const)pWiki_article + link_offset, link_length + 1);
     pNext_link[link_length] = '\0';
 
     return pNext_link;
@@ -204,7 +202,7 @@ char8_t *getWikiTitle(const char8_t *const restrict pWiki_article, int_least64_t
 
     *pGlobal_index = title_index + article_title_length;
     char8_t *const pArticle_title = malloc(article_title_length + 1);
-    strncpy((char *const)pArticle_title, (const char *const)pWiki_article + title_index, article_title_length);
+    strlcpy((char *const)pArticle_title, (const char *const)pWiki_article + title_index, article_title_length + 1);
     pArticle_title[article_title_length] = '\0';
 
     return pArticle_title;
@@ -281,7 +279,7 @@ char8_t *getNextWikiArticleLinkFromWikiParagraph(const char8_t *const restrict p
     }
 
     char8_t *const pNext_link = malloc(link_length + 1);
-    strncpy((char *const)pNext_link, (const char *const)pWiki_article + link_offset, link_length);
+    strlcpy((char *const)pNext_link, (const char *const)pWiki_article + link_offset, link_length + 1);
     pNext_link[link_length] = '\0';
 
     return pNext_link;

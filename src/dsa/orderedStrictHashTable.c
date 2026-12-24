@@ -36,7 +36,7 @@ OrderedStrictHashTable *createOSHT(const uint_least32_t bucket_size) {
     OrderedStrictHashTable *const pOSHT_struct = (OrderedStrictHashTable *)malloc(total_size);
 
     if (pOSHT_struct == nullptr) {
-        perror("Allocation of table_struct in createOSHT failed. Program ending");
+        perror("Allocation of table_struct in createOSHT failed. Program ending\n");
         exit(MALLOC_FAILURE_RC);
     }
 
@@ -81,14 +81,14 @@ enum insertionRC insertToOSHT(OrderedStrictHashTable *const restrict pTable, con
 
     char8_t *const pOsht_node_name = (char8_t *const)strndup((const char *const)pNode_name, LONGEST_WIKI_ARTICLE_NAME + 1);
     if (pOsht_node_name == nullptr) {
-        perror("Allocation of new node name in insertToOSHT failed. Program ending");
+        perror("Allocation of new node name in insertToOSHT failed. Program ending\n");
         exit(MALLOC_FAILURE_RC);
     }
 
     if (pTable->pStart_node == nullptr) {
         OrderedStrictHashTableNode *const pHead = (OrderedStrictHashTableNode *)malloc(sizeof(OrderedStrictHashTableNode));
         if (pHead == nullptr) {
-            perror("Allocation of head node in insertToOSHT failed. Program ending");
+            perror("Allocation of head node in insertToOSHT failed. Program ending\n");
             exit(MALLOC_FAILURE_RC);
         }
 
@@ -105,21 +105,21 @@ enum insertionRC insertToOSHT(OrderedStrictHashTable *const restrict pTable, con
             [[clang::suppress]]
             if (strncmp((const char *const)pTable->pHash_table[node_hash]->pNode_name, (const char *const)pOsht_node_name,
                         LONGEST_WIKI_ARTICLE_NAME + 1) == 0) {
-                // cppcheck-suppress deallocuse
-                //  flawfinder: ignore
-                printf("Attempted insert of duplicate value '%s', so doing nothing.\n", pOsht_node_name);
+                // printf("Attempted insert of duplicate value '%s', so doing nothing.\n", pOsht_node_name);
             } else {
-                // TODO(ethan): improve message. Once possible suggest how to increase bucket size
-                // cppcheck-suppress deallocuse
                 //  flawfinder: ignore
-                printf("Attempted insertion of value '%s' has a hash collision. WIP!\n", pOsht_node_name);
+                printf("Attempted insertion of value '%s' has a hash collision with bucket size %u. Try a larger bucket size by passing a number "
+                       "greater than %u as an argument to the "
+                       "program.\n",
+                       // cppcheck-suppress deallocuse
+                       pOsht_node_name, pTable->bucket_size, pTable->bucket_size);
                 exit(INSERTION_COLLISION);
             }
             return DUPLICATE_NODE_INSERTION;
         }
         OrderedStrictHashTableNode *const pNew_node = (OrderedStrictHashTableNode *)malloc(sizeof(OrderedStrictHashTableNode));
         if (pNew_node == nullptr) {
-            perror("Allocation of new_node in insertToOSHT failed. Program ending");
+            perror("Allocation of new_node in insertToOSHT failed. Program ending\n");
             exit(MALLOC_FAILURE_RC);
         }
 

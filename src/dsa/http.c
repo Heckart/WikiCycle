@@ -62,7 +62,7 @@ char8_t *makeGETRequestAndReturnUTF8Response(const char8_t *const pUrl) {
     CURLcode curl_rc = curl_global_init(CURL_GLOBAL_ALL);
     if (curl_rc != CURLE_OK) {
         // flawfinder: ignore; constant format fprintf
-        (void)fprintf(stderr, "curl_global_init returned non-ok rc: %d. Exiting now.", (int)curl_rc);
+        (void)fprintf(stderr, "curl_global_init returned non-ok rc: %d. Exiting now.\n", (int)curl_rc);
         exit((int)curl_rc);
     }
 
@@ -80,14 +80,15 @@ char8_t *makeGETRequestAndReturnUTF8Response(const char8_t *const pUrl) {
         curl_rc = curl_easy_perform(pCurl_client);
         if (curl_rc != CURLE_OK) {
             // flawfinder: ignore; constant format fprintf
-            (void)fprintf(stderr, "curl_easy_perform returned non-ok rc: %d. Exiting now.", (int)curl_rc);
+            (void)fprintf(stderr, "curl_easy_perform returned non-ok rc: %d for url %s. Received response was %s. Exiting now.\n", (int)curl_rc, pUrl,
+                          pResponse_string->pHttp_response);
             exit(CURL_PERFORM_FAILURE_RC);
         }
 
         curl_easy_cleanup(pCurl_client);
 
     } else {
-        perror("pCurl_client in makeGETRequestAndReturnUTF8Response was not properly initialized. Exiting now.");
+        perror("pCurl_client in makeGETRequestAndReturnUTF8Response was not properly initialized. Exiting now.\n");
         exit(CURL_INIT_FAILURE_RC);
     }
 

@@ -83,6 +83,60 @@ OrderedStrictHashTable *findWikiCycle(uint_least32_t bucket_size, const char8_t 
     return wiki_cycle_tracker;
 }
 
+void cutDownToSlug(char8_t *const restrict pUser_entered_url) {
+    constexpr uint_least8_t max_pre_slug_length = 32;
+    constexpr uint_least8_t domain_plus_wiki_length = 19;
+
+    // to determine if its a wiki url, we will look for the substring "wikipedia.org/wiki/" or "wikipedia.com/wiki/"
+    const char8_t *const pOrg_domain = u8"wikipedia.org/wiki/";
+    const char8_t *const pCom_domain = u8"wikipedia.com/wiki/";
+
+    char8_t *const pWiki_slug = malloc(LONGEST_WIKI_ARTICLE_NAME);
+    if (pWiki_slug == nullptr) {
+        perror("Could not allocate wiki slug char*");
+        exit(MALLOC_FAILURE_RC);
+    }
+    defer { free(pWiki_slug); }
+    // cppcheck-suppress deallocuse
+    pWiki_slug[0] = '\0';
+
+    char8_t *const pSlug_char = malloc(2);
+    if (pSlug_char == nullptr) {
+        perror("Could not allocate wiki slug char*");
+        exit(MALLOC_FAILURE_RC);
+    }
+    defer { free(pSlug_char); }
+    // cppcheck-suppress deallocuse
+    pSlug_char[1] = '\0';
+
+    // if it is a url, we need to take everything after the substring that was searched for up to but not including a "?"
+
+    const char8_t *const pNeedle_one =
+        (const char8_t *const)strnstr((const char *const)pUser_entered_url, (const char *const)pOrg_domain, max_pre_slug_length);
+
+    if (pNeedle_one) {
+        for (int_fast64_t index = (pNeedle_one - pUser_entered_url) + domain_plus_wiki_length;
+             (pUser_entered_url[index] != '\0' && pUser_entered_url[index] != '?'); ++index) {
+            pSlug_char[0] = pUser_entered_url[index];
+            strlcat((char *const)pWiki_slug, (const char *const)pSlug_char, LONGEST_WIKI_ARTICLE_NAME);
+        }
+        strlcpy((char *const)pUser_entered_url, (const char *const)pWiki_slug, LONGEST_WIKI_ARTICLE_NAME);
+        return;
+    }
+
+    const char8_t *const pNeedle_two =
+        (const char8_t *const)strnstr((const char *const)pUser_entered_url, (const char *const)pCom_domain, max_pre_slug_length);
+    if (pNeedle_two) {
+        for (int_fast64_t index = (pNeedle_two - pUser_entered_url) + domain_plus_wiki_length;
+             (pUser_entered_url[index] != '\0' && pUser_entered_url[index] != '?'); ++index) {
+            *pSlug_char = pUser_entered_url[index];
+            strlcat((char *const)pWiki_slug, (const char *const)pSlug_char, LONGEST_WIKI_ARTICLE_NAME);
+        }
+        strlcpy((char *const)pUser_entered_url, (const char *const)pWiki_slug, LONGEST_WIKI_ARTICLE_NAME);
+        return;
+    }
+}
+
 void printWikiCycle(const OrderedStrictHashTable *const restrict pWiki_cycle, const char8_t *const restrict pDuped_article) {
     // Each article name will go into a box
     // Need to start by determining how tall and wide the box will be
